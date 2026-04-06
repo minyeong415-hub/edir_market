@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
     const numbersDisplay = document.getElementById('numbers-display');
+    const themeSwitch = document.getElementById('checkbox');
 
     const getBallColor = (number) => {
         if (number <= 10) return '#f4b73a'; // Yellow
@@ -26,5 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
             circle.style.backgroundColor = getBallColor(number);
             numbersDisplay.appendChild(circle);
         });
+    });
+
+    themeSwitch.addEventListener('change', () => {
+        document.body.classList.toggle('light-mode');
     });
 });
